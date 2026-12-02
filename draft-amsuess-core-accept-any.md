@@ -88,7 +88,7 @@ The Accept-Any-Of option MUST NOT be used exactly once;
 that request's meaning would be identical to that of a single Accept option.
 Instead, a single Accept option is used.
 
-\[ NEW: \] The Accept-Any-Of option MUST NOT be used alongside an Accept option.
+The Accept-Any-Of option MUST NOT be used alongside an Accept option.
 
 Proxy behavior
 --------------
@@ -120,7 +120,7 @@ Changed behavior
 
 The requirement that subsequent notifications carry the same
 Content-Format option as the original response ({{Section 3.2 of !RFC7641}}) is lifted.
-\[ NEW: \] This is conditional on no Accept option was used or Accept-Any-Of was used in the request.
+Note that the requirement resulting from an Accept option in the request (that has the same effect of not admitting changes to the Content-Format) is unchanged.
 
 Rationale
 ---------
@@ -191,7 +191,7 @@ as a response to {{?I-D.jimenez-core-coap-no-content-00}}.
 To serve the same purpose as that document for the current {{?I-D.ietf-core-coap-pubsub}}:
 
 - Only the relaxation of {{RFC7641}} is needed, not the added Accept-Any-Of option: A pubsub resource only has a single topic-content-format anyway.
-  \[ NEW: I don't understand this; parity with 2.06 No Content is only achieved by the introduction of multipart/empty, which always needs to be used, adding two or three bytes to any request \]
+  (That is, under the assumption that Accept would rarely be sent by pubsub clients, due to the Content-Format of a topic being known and fixed; if variability of the Content-Format is admitted in the broker-Accept-Any-Of is needed for the client to select a subset).
   (Accept-Any-Of would become relevant if pub-sub were extended to cater for multiple media types;
   if relevant, this document might be changed to give it `,*/*;q=0.1` semantics).
 - The null media type hinted at (and the corresponding content format) would need to be added to this document;
