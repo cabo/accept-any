@@ -168,7 +168,7 @@ behavior.
 
 # IANA Considerations
 
-...IANA is requested to register {{tbl-aao}} in {{!IANA.core-parameters}}...
+IANA is not yet requested to register {{tbl-aao}} in {{!IANA.core-parameters}}.
 
 # Security Considerations
 
